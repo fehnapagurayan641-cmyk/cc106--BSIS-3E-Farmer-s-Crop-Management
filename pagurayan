@@ -1,0 +1,46 @@
+<?php
+namespace App\Http\Controllers;
+use App\Models\Crop;
+use Illuminate\Http\Request;
+
+class CropController extends Controller
+{
+    public function index()
+    {
+        $crops = Crop::all();
+        return view('crops.index', compact('crops'));
+    }
+    public function create()
+    {
+        return view('crops.create');
+    }
+    public function store(Request $request)
+    {
+        $request->validate([
+            'crop_name' => 'required',
+            'farmer_name' => 'required',
+            'quantity' => 'required|numeric',
+            'price' => 'required|numeric',
+            'market' => 'required',
+            'status' => 'required',
+        ]);
+        Crop::create($request->all());
+        return redirect('/')->with('success', 'Crop added!');
+    }
+    public function edit($id)
+    {
+        $crop = Crop::findOrFail($id);
+        return view('crops.edit', compact('crop'));
+    }
+    public function update(Request $request, $id)
+    {
+        $crop = Crop::findOrFail($id);
+        $crop->update($request->all());
+        return redirect('/')->with('success', 'Crop updated!');
+    }
+    public function destroy($id)
+    {
+        Crop::findOrFail($id)->delete();
+        return redirect('/')->with('success', 'Crop deleted!');
+    }
+}

@@ -1,6 +1,13 @@
 <?php
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\CropController;
-
-Route::get('/', [CropController::class, 'index']);
-Route::resource('crops', CropController::class);
+namespace App\Http\Controllers;
+use App\Models\Crop;
+use Illuminate\Http\Request;
+class CropController extends Controller
+{
+    public function index() { $crops = Crop::all(); return view('crops.index', compact('crops')); }
+    public function create() { return view('crops.create'); }
+    public function store(Request $request) { Crop::create($request->all()); return redirect('/')->with('success','Crop added successfully!'); }
+    public function edit(Crop $crop) { return view('crops.edit', compact('crop')); }
+    public function update(Request $request, Crop $crop) { $crop->update($request->all()); return redirect('/')->with('success','Crop updated successfully!'); }
+    public function destroy(Crop $crop) { $crop->delete(); return redirect('/')->with('success','Crop deleted successfully!'); }
+}
